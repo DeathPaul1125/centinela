@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Valores de fabrica; el servidor los sobrescribe con los colores guardados. */
+    :root {
+        --c-sidebar: 11 31 75;
+        --c-sidebar-fg: 255 255 255;
+        --c-primary: 37 99 235;
+        --c-primary-fg: 255 255 255;
+        --c-content: 245 247 251;
+    }
+
+    code {
+        @apply rounded bg-gray-100 px-1 py-0.5 font-mono text-[0.85em] text-gray-700;
+    }
+}
+
+/* Piezas de interfaz con el estilo de Preline, para no repetir clases en cada pagina. */
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-x-2 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-sm {
+        @apply px-2.5 py-1.5 text-xs;
+    }
+    .btn-primary {
+        @apply bg-brand text-brand-fg shadow-sm hover:brightness-110 active:brightness-95;
+    }
+    .btn-outline {
+        @apply border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50;
+    }
+    .btn-ghost {
+        @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+    }
+    .btn-danger {
+        @apply bg-red-600 text-white shadow-sm hover:bg-red-700;
+    }
+    .btn-danger-soft {
+        @apply border-red-200 bg-white text-red-700 shadow-sm hover:bg-red-50;
+    }
+
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-gray-800;
+    }
+    .form-input {
+        @apply block w-full rounded-lg border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 shadow-sm placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:pointer-events-none disabled:opacity-50;
+    }
+    select.form-input {
+        @apply pe-9;
+    }
+    .form-hint {
+        @apply mt-1.5 text-xs text-gray-500;
+    }
+
+    .card {
+        @apply rounded-xl border border-gray-200 bg-white shadow-sm;
+    }
+    .card-header {
+        @apply border-b border-gray-200 px-5 py-4;
+    }
+    .card-title {
+        @apply text-sm font-semibold text-gray-900;
+    }
+    .card-subtitle {
+        @apply mt-0.5 text-sm text-gray-500;
+    }
+    .card-body {
+        @apply p-5;
+    }
+
+    .data-table {
+        @apply min-w-full divide-y divide-gray-200;
+    }
+    .data-table thead {
+        @apply bg-gray-50;
+    }
+    .data-table th {
+        @apply whitespace-nowrap px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide text-gray-500;
+    }
+    .data-table tbody {
+        @apply divide-y divide-gray-200;
+    }
+    .data-table td {
+        @apply px-5 py-3 text-sm text-gray-700;
+    }
+
+    .link {
+        @apply font-medium text-brand decoration-2 underline-offset-2 hover:underline;
+    }
+
+    .page-title {
+        @apply text-xl font-semibold text-gray-900 sm:text-2xl;
+    }
+}
