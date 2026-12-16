@@ -20,11 +20,9 @@ Para servidores sin internet se puede emitir un **token sin conexión** desde la
 licencia, con la huella del servidor del cliente. Ese token no se puede revocar: vale hasta el
 vencimiento.
 
-Cada instalación de Centinela necesita esta línea en su `centinela.env` (y reiniciar el servicio):
-
-```
-LICENSE_SERVER_URL=https://licencias.tudominio.com
-```
+La dirección de este sitio va fija dentro de Centinela (`LICENSE_SERVER_URL` en
+`crates/centinela-server/src/config.rs`): no se configura en cada instalación ni se puede
+cambiar desde `centinela.env`. Si el sitio cambia de dirección hay que recompilar Centinela.
 
 ## Subir al hosting
 
